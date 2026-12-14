@@ -6,8 +6,27 @@
   <title>Rehoboth Careers Global | Making Room for Career Possibilities.</title>
   <meta
     name="description"
-    content="Rehoboth Careers Global — The SIWES / IT Career Launchpad. Discover internship opportunities at top companies, get application support, and gain real work experience."
+    content="What if you could intern at Google, KPMG, Deloitte, Moniepoint, or any reputable company? Rehoboth Careers Global is The SIWES / IT Career Launchpad helping students launch global careers."
   />
+
+  <!-- Open Graph & Social Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rehoboth-careers-global.vercel.app/" />
+  <meta property="og:title" content="Rehoboth Careers Global | Making Room for Career Possibilities." />
+  <meta
+    property="og:description"
+    content="What if you could intern at Google, KPMG, Deloitte, Moniepoint or any reputable company? Explore The SIWES / IT Career Launchpad and get our FREE Internship Application Checklist."
+  />
+  <meta property="og:image" content="https://rehoboth-careers-global.vercel.app/assets/hero-students.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rehoboth Careers Global | Making Room for Career Possibilities." />
+  <meta
+    name="twitter:description"
+    content="The SIWES / IT Career Launchpad. Discover internship opportunities, get application support, and gain real work experience."
+  />
+  <meta name="twitter:image" content="https://rehoboth-careers-global.vercel.app/assets/hero-students.jpg" />
+
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,6 +37,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
@@ -37,6 +58,7 @@
         <a href="#journey">Your Journey</a>
         <a href="#launchpad">SIWES / IT Launchpad</a>
         <a href="#checklist">Free Checklist</a>
+        <a href="#faq">FAQ</a>
         <a href="#get-started" class="btn btn-primary btn-sm nav-cta">Start Now</a>
       </nav>
 
@@ -55,7 +77,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section (Excerpts from Images 1 & 4) -->
     <section class="hero">
       <div class="container hero-grid">
@@ -67,7 +89,7 @@
 
           <h1>
             What if you could intern at
-            <span class="text-highlight">Google, KPMG, Deloitte, Moniepoint...</span>
+            <span class="text-highlight rotating-company" id="rotatingCompany">Google, KPMG, Deloitte, Moniepoint...</span>
             or any reputable company of yours?
           </h1>
 
@@ -114,10 +136,12 @@
         <div class="hero-visual">
           <div class="hero-photo-frame">
             <img
-              src="assets/hero-students.jpg"
+              src="assets/hero-students.webp"
               alt="Confident students preparing for global internships with Rehoboth Careers Global"
               class="hero-photo"
               id="heroPhoto"
+              width="1400"
+              height="788"
             />
             <div class="hero-badge-card">
               <div class="badge-icon" aria-hidden="true">
@@ -260,7 +284,6 @@
         </div>
 
         <div class="track-panel" id="trackPanel" aria-live="polite">
-          <!-- Populated cleanly with initial SIWES content & updated by JS -->
           <div class="track-panel-content">
             <div>
               <span class="track-label">Track Focus: SIWES &amp; Industrial Training</span>
@@ -448,16 +471,14 @@
 
           <div class="widget-footer">
             <p class="readiness-message" id="readinessMessage">
-              Tick each step as you prepare, or download the full checklist to keep offline.
+              Tick each step as you prepare, or open/download the checklist to keep offline.
             </p>
             <div class="widget-actions">
-              <button type="button" class="btn btn-primary" id="downloadChecklistBtn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                  <polyline points="7 10 12 15 17 10"></polyline>
-                  <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                Download FREE Checklist
+              <a href="checklist-guide.html" class="btn btn-primary">
+                Open Printable PDF Guide
+              </a>
+              <button type="button" class="btn btn-outline" id="downloadChecklistBtn">
+                Download .TXT
               </button>
               <button type="button" class="btn btn-ghost" id="resetChecklistBtn">
                 Reset
@@ -468,49 +489,116 @@
       </div>
     </section>
 
-    <!-- Program Highlights Gallery (Using copied brand flyers in assets/) -->
+    <!-- Program Highlights Gallery (Using WebP copies in assets/) -->
     <section class="section flyers-section" id="highlights">
       <div class="container">
         <div class="section-header centered">
           <span class="section-tag">Campaign &amp; Program Highlights</span>
           <h2>Making Room for Career Possibilities</h2>
           <p class="section-subtitle">
-            Explore our four core initiatives built to move you from uncertainty to internship-ready confidence.
+            Tap any flyer below to preview it full size or jump directly to the matching program resource.
           </p>
         </div>
 
         <div class="cards-grid four-col flyers-grid">
           <article class="flyer-card">
-            <img src="assets/flyer-internships.png" alt="Want to intern at Google, KPMG, Deloitte, Moniepoint or any reputable company" loading="lazy" />
+            <button type="button" class="flyer-trigger" data-flyer="assets/flyer-internships.webp" data-caption="Target Reputable Companies — Your Time Starts Now.">
+              <img src="assets/flyer-internships.webp" alt="Want to intern at Google, KPMG, Deloitte, Moniepoint or any reputable company" loading="lazy" width="900" height="900" />
+            </button>
             <div class="flyer-caption">
               <h3>Reputable Company Placements</h3>
               <p>Target top organizations with your time starting now.</p>
+              <a href="#get-started" class="flyer-link">Apply for guidance &rarr;</a>
             </div>
           </article>
 
           <article class="flyer-card">
-            <img src="assets/flyer-checklist.png" alt="Get our FREE Internship Application Checklist" loading="lazy" />
+            <button type="button" class="flyer-trigger" data-flyer="assets/flyer-checklist.webp" data-caption="Get Our FREE Internship Application Checklist.">
+              <img src="assets/flyer-checklist.webp" alt="Get our FREE Internship Application Checklist" loading="lazy" width="900" height="900" />
+            </button>
             <div class="flyer-caption">
               <h3>FREE Application Checklist</h3>
               <p>Standout CV, cover letter, LinkedIn, and confident applications.</p>
+              <a href="#checklist" class="flyer-link">Use checklist now &rarr;</a>
             </div>
           </article>
 
           <article class="flyer-card">
-            <img src="assets/flyer-journey.png" alt="Confused where to begin your IT or internship journey" loading="lazy" />
+            <button type="button" class="flyer-trigger" data-flyer="assets/flyer-journey.webp" data-caption="Clear IT / Internship Journey Roadmap.">
+              <img src="assets/flyer-journey.webp" alt="Confused where to begin your IT or internship journey" loading="lazy" width="900" height="900" />
+            </button>
             <div class="flyer-caption">
               <h3>Clear IT / Internship Roadmap</h3>
               <p>Guidance, opportunity discovery, and structured career pathing.</p>
+              <a href="#journey" class="flyer-link">See your 4 steps &rarr;</a>
             </div>
           </article>
 
           <article class="flyer-card">
-            <img src="assets/flyer-siwes-launchpad.png" alt="The SIWES and IT Career Launchpad" loading="lazy" />
+            <button type="button" class="flyer-trigger" data-flyer="assets/flyer-siwes-launchpad.webp" data-caption="The SIWES / IT Career Launchpad.">
+              <img src="assets/flyer-siwes-launchpad.webp" alt="The SIWES and IT Career Launchpad" loading="lazy" width="900" height="900" />
+            </button>
             <div class="flyer-caption">
               <h3>SIWES / IT Launchpad</h3>
               <p>Turn Industrial Training into real experience and career momentum.</p>
+              <a href="#launchpad" class="flyer-link">Explore launchpad &rarr;</a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header centered">
+          <span class="section-tag">Common Questions</span>
+          <h2>Answers Before You Apply</h2>
+          <p class="section-subtitle">
+            Everything students and aspiring interns usually ask before starting their SIWES, IT, or corporate internship journey.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>When should I start preparing for my SIWES or IT placement?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Start 3 to 6 months before your placement window opens. Top companies like Google, KPMG, Deloitte, Moniepoint, and Microsoft recruit early, and having your CV, LinkedIn profile, and SIWES documents ready ahead of time gives you a decisive advantage.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Do I need prior internship experience to apply?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>No. Recruiters look for potential, curiosity, academic projects, volunteer leadership, and clear communication. Our checklist and guidance show you how to present coursework and personal projects as compelling proof of skill.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How does Rehoboth Careers Global support my application?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>We provide structured career guidance, help you identify reputable SIWES/tech opportunities, give you actionable CV, cover letter, and LinkedIn frameworks, and connect with you directly after you submit your details below.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What happens after I submit the Request Career Guidance form?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Your inquiry is logged for our team (via Email and Google Sheets/Forms when connected), and you also get instant one-tap options to follow up directly on WhatsApp or Email with your details pre-filled.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -522,13 +610,13 @@
           <span class="eyebrow-pill dark">Your Time Starts Now</span>
           <h2>Visit Rehoboth Careers Global &amp; Begin Your Journey</h2>
           <p>
-            Tell us where you are in your academic or career journey and which companies or roles you're aiming for. We'll map out your recommended next steps.
+            Tell us where you are in your academic or career journey and which companies or roles you're aiming for. Submit your details for Email, WhatsApp, and Google Sheet follow-up.
           </p>
 
           <ul class="cta-bullets">
             <li>Clear guidance for SIWES, IT, and global tech internships</li>
             <li>Practical CV, cover letter, and LinkedIn preparation</li>
-            <li>Actionable checklist and career path planning</li>
+            <li>Direct multi-channel onboarding (Email, WhatsApp &amp; Google Sheets)</li>
           </ul>
         </div>
 
@@ -542,6 +630,11 @@
           <div class="form-group">
             <label for="email">Email Address</label>
             <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="whatsapp">WhatsApp / Phone Number (Optional)</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g., +234 801 234 5678" />
           </div>
 
           <div class="form-group">
@@ -564,7 +657,7 @@
             />
           </div>
 
-          <button type="submit" class="btn btn-primary btn-full">
+          <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
             Start My Career Journey
           </button>
 
@@ -573,6 +666,22 @@
       </div>
     </section>
   </main>
+
+  <!-- Flyer Lightbox Modal -->
+  <div class="lightbox" id="flyerLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+      <img src="" alt="" id="lightboxImg" />
+      <p id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Quick Bar -->
+  <div class="mobile-quick-bar" aria-label="Quick actions">
+    <a href="#checklist" class="quick-btn quick-outline">Free Checklist</a>
+    <a href="#get-started" class="quick-btn quick-primary">Start Now</a>
+  </div>
 
   <!-- Footer -->
   <footer class="site-footer">
@@ -599,6 +708,7 @@
           <a href="#journey">Your Journey</a>
           <a href="#launchpad">SIWES / IT Launchpad</a>
           <a href="#checklist">Application Checklist</a>
+          <a href="#faq">FAQ</a>
           <a href="#get-started">Get Started</a>
         </div>
         <div>
@@ -617,6 +727,7 @@
     </div>
   </footer>
 
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

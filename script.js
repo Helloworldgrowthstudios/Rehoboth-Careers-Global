@@ -17,7 +17,29 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. SIWES / IT Career Launchpad Track Switcher
+  // 2. Hero Curiosity Company Spotlight Rotation (respects prefers-reduced-motion)
+  const rotatingCompany = document.getElementById('rotatingCompany');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (rotatingCompany && !prefersReducedMotion) {
+    const phrases = [
+      'Google, KPMG, Deloitte, Moniepoint...',
+      'Google, Microsoft, or Apple...',
+      'KPMG, Deloitte, or Moniepoint...'
+    ];
+    let idx = 0;
+
+    setInterval(() => {
+      idx = (idx + 1) % phrases.length;
+      rotatingCompany.classList.add('fading');
+      setTimeout(() => {
+        rotatingCompany.textContent = phrases[idx];
+        rotatingCompany.classList.remove('fading');
+      }, 240);
+    }, 3600);
+  }
+
+  // 3. SIWES / IT Career Launchpad Track Switcher
   const TRACK_DETAILS = {
     siwes: {
       label: 'Track Focus: SIWES & Industrial Training',
@@ -66,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Interactive Internship Application Checklist
+  // 4. Interactive Internship Application Checklist
   const STORAGE_KEY = 'rcg_checklist_v1';
   const checkInputs = Array.from(document.querySelectorAll('.check-input'));
   const progressPercent = document.getElementById('progressPercent');
@@ -115,7 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (readinessMessage) {
       if (completed === 0) {
         readinessMessage.textContent =
-          'Tick each step as you prepare, or download the full checklist to keep offline.';
+          'Tick each step as you prepare, or open/download the checklist to keep offline.';
       } else if (completed < total) {
         readinessMessage.textContent =
           `Great progress — ${completed} of ${total} steps completed. Keep going!`;
@@ -194,40 +216,194 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Intake Form Handling
+  // 5. Flyer Lightbox Modal
+  const flyerLightbox = document.getElementById('flyerLightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+  const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+
+  function closeLightbox() {
+    if (!flyerLightbox) return;
+    flyerLightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.flyer-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!flyerLightbox || !lightboxImg || !lightboxCaption) return;
+      lightboxImg.src = trigger.dataset.flyer || '';
+      lightboxImg.alt = trigger.dataset.caption || 'Program highlight';
+      lightboxCaption.textContent = trigger.dataset.caption || '';
+      flyerLightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (lightboxClose) lightboxClose.focus();
+    });
+  });
+
+  if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && flyerLightbox && !flyerLightbox.hidden) {
+      closeLightbox();
+    }
+  });
+
+  // 6. FAQ Accordion
+  document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const answer = trigger.nextElementSibling;
+      if (!answer) return;
+      const expanded = trigger.getAttribute('aria-expanded') === 'true';
+      trigger.setAttribute('aria-expanded', String(!expanded));
+      answer.hidden = expanded;
+    });
+  });
+
+  // 7. Multi-Channel Intake Form (Server API -> Google Sheets/Form + Email + WhatsApp fallback)
   const intakeForm = document.getElementById('intakeForm');
   const formFeedback = document.getElementById('formFeedback');
+  const submitBtn = document.getElementById('submitBtn');
+  const config = window.RCG_CONFIG || {};
+
+  function buildWhatsAppUrl(payload) {
+    const cleanNum = String(config.whatsappNumber || '').replace(/\D/g, '');
+    if (!cleanNum) return '';
+    const msg = [
+      `Hello Rehoboth Careers Global!`,
+      `Name: ${payload.fullName}`,
+      `Email: ${payload.email}`,
+      `Track: ${payload.track}`,
+      payload.targetCompanies ? `Target Companies/Role: ${payload.targetCompanies}` : ''
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `https://wa.me/${cleanNum}?text=${encodeURIComponent(msg)}`;
+  }
+
+  function buildMailtoUrl(payload) {
+    const to = String(config.contactEmail || '').trim();
+    if (!to) return '';
+    const subject = `Career Guidance Request: ${payload.fullName} (${payload.track})`;
+    const body = [
+      `Name: ${payload.fullName}`,
+      `Email: ${payload.email}`,
+      `WhatsApp/Phone: ${payload.whatsapp || 'Not provided'}`,
+      `Track: ${payload.track}`,
+      `Target Companies/Role: ${payload.targetCompanies || 'Not specified'}`
+    ].join('\n');
+    return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
 
   if (intakeForm && formFeedback) {
-    intakeForm.addEventListener('submit', (event) => {
+    intakeForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
-      const fullName = intakeForm.fullName.value.trim();
-      const email = intakeForm.email.value.trim();
-      const track = intakeForm.track.value;
-      const targetCompanies = intakeForm.targetCompanies.value.trim();
+      const payload = {
+        fullName: intakeForm.fullName.value.trim(),
+        email: intakeForm.email.value.trim(),
+        whatsapp: intakeForm.whatsapp ? intakeForm.whatsapp.value.trim() : '',
+        track: intakeForm.track.value,
+        targetCompanies: intakeForm.targetCompanies.value.trim()
+      };
 
       formFeedback.hidden = false;
       formFeedback.className = 'form-feedback';
+      formFeedback.textContent = '';
 
-      if (!fullName || !email || !email.includes('@')) {
+      if (!payload.fullName || !payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
         formFeedback.classList.add('error');
         formFeedback.textContent = 'Please enter your full name and a valid email address.';
         return;
       }
 
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      let apiResult = null;
+      try {
+        const response = await fetch('/api/submit-inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (response.ok) {
+          apiResult = await response.json();
+        }
+      } catch {
+        // Offline or static local preview fallback handled cleanly below
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Start My Career Journey';
+        }
+      }
+
       formFeedback.classList.add('success');
-      const targetNote = targetCompanies
-        ? ` Target focus noted: ${targetCompanies}.`
-        : '';
-      formFeedback.textContent =
-        `Thank you, ${fullName}! Your "${track}" request is ready.${targetNote} Use the FREE Internship Application Checklist above to begin preparing right away.`;
+
+      const channels = (apiResult && apiResult.channels) || {};
+      const sentTargets = [];
+      if (channels.googleSheets === 'sent' || channels.googleForm === 'sent') {
+        sentTargets.push('Google Sheet');
+      }
+      if (channels.email === 'sent') {
+        sentTargets.push('Email');
+      }
+
+      const summaryP = document.createElement('p');
+      if (sentTargets.length > 0) {
+        summaryP.textContent = `Thank you, ${payload.fullName}! Your "${payload.track}" request was delivered via ${sentTargets.join(' & ')}.`;
+      } else {
+        summaryP.textContent = `Thank you, ${payload.fullName}! Your "${payload.track}" details are validated and ready. Complete your direct follow-up below or use the FREE Checklist above.`;
+      }
+      formFeedback.appendChild(summaryP);
+
+      const waUrl = buildWhatsAppUrl(payload);
+      const mailUrl = buildMailtoUrl(payload);
+      const gFormUrl = String(config.googleFormUrl || '').trim();
+
+      if (waUrl || mailUrl || gFormUrl) {
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'feedback-actions';
+
+        if (waUrl) {
+          const waLink = document.createElement('a');
+          waLink.href = waUrl;
+          waLink.target = '_blank';
+          waLink.rel = 'noopener noreferrer';
+          waLink.className = 'feedback-chip';
+          waLink.textContent = 'Continue on WhatsApp';
+          actionsDiv.appendChild(waLink);
+        }
+
+        if (mailUrl) {
+          const mailLink = document.createElement('a');
+          mailLink.href = mailUrl;
+          mailLink.className = 'feedback-chip secondary';
+          mailLink.textContent = 'Send via Email App';
+          actionsDiv.appendChild(mailLink);
+        }
+
+        if (gFormUrl) {
+          const gfLink = document.createElement('a');
+          gfLink.href = gFormUrl;
+          gfLink.target = '_blank';
+          gfLink.rel = 'noopener noreferrer';
+          gfLink.className = 'feedback-chip secondary';
+          gfLink.textContent = 'Open Google Form';
+          actionsDiv.appendChild(gfLink);
+        }
+
+        formFeedback.appendChild(actionsDiv);
+      }
 
       intakeForm.reset();
     });
   }
 
-  // 5. Current Year
+  // 8. Current Year
   const yearEl = document.getElementById('currentYear');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
