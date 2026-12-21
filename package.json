@@ -14,5 +14,8 @@
     "siwes",
     "industrial-training",
     "career-launchpad"
-  ]
+  ],
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
 }

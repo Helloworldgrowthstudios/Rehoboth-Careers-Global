@@ -59,7 +59,7 @@
         <a href="#launchpad">SIWES / IT Launchpad</a>
         <a href="#checklist">Free Checklist</a>
         <a href="#faq">FAQ</a>
-        <a href="#get-started" class="btn btn-primary btn-sm nav-cta">Start Now</a>
+        <a href="#get-started" class="btn btn-primary btn-sm nav-cta">Register · ₦50,000</a>
       </nav>
 
       <button
@@ -99,8 +99,8 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#launchpad" class="btn btn-primary">
-              Explore Opportunities
+            <a href="#get-started" class="btn btn-primary">
+              Register for Placement
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
@@ -110,6 +110,9 @@
               Get FREE Checklist
             </a>
           </div>
+          <p class="hero-fee-note">
+            Free checklist included &bull; Full SIWES / IT placement registration fee: <strong>₦50,000</strong>
+          </p>
 
           <div class="hero-highlights">
             <div class="highlight-item">
@@ -592,53 +595,112 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>What happens after I submit the Request Career Guidance form?</span>
+              <span>How much is the SIWES / Internship placement program?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" hidden>
-              <p>Your inquiry is logged for our team (via Email and Google Sheets/Forms when connected), and you also get instant one-tap options to follow up directly on WhatsApp or Email with your details pre-filled.</p>
+              <p>The program fee is <strong>₦50,000</strong>, shown openly upfront before you register. Our Internship Application Checklist remains completely free. Payment instructions are provided once you submit your details or inside the WhatsApp group.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Which documents do I need to upload on the form?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Please have a copy of your <strong>SIWES / Introduction Letter</strong> (PDF, Word, or clear photo) and your latest <strong>CV</strong> (PDF or Word) ready to upload. You will also enter your matric number, department, contact details, and preferred company.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What happens after I submit my registration form?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" hidden>
+              <p>Your details and uploaded documents are saved securely for our team, and you'll get an instant next-step link to join our <strong>WhatsApp group</strong> for updates, payment confirmation, and placement guidance.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Get Started / Contact Section -->
+    <!-- Get Started / SIWES Registration Section -->
     <section class="section cta-section" id="get-started">
       <div class="container cta-box">
         <div class="cta-copy">
-          <span class="eyebrow-pill dark">Your Time Starts Now</span>
-          <h2>Visit Rehoboth Careers Global &amp; Begin Your Journey</h2>
+          <span class="eyebrow-pill dark">SIWES / Internship Registration</span>
+          <h2>Submit Your Details &amp; Join the WhatsApp Group</h2>
           <p>
-            Tell us where you are in your academic or career journey and which companies or roles you're aiming for. Submit your details for Email, WhatsApp, and Google Sheet follow-up.
+            Ready to start your internship journey? Complete your registration below with your academic details, preferred company, SIWES letter, and CV — then join our WhatsApp group for onboarding and placement updates.
           </p>
 
+          <div class="fee-callout" aria-label="Program fee information">
+            <div class="fee-callout-top">
+              <span class="fee-label">Program Fee (Transparent &amp; Upfront)</span>
+              <strong class="fee-amount" id="programFeeDisplay">₦50,000</strong>
+            </div>
+            <p class="fee-desc">
+              Covers SIWES / IT placement support, CV &amp; SIWES document review, application guidance, and access to our WhatsApp placement group.
+            </p>
+            <div class="fee-payment-details" id="paymentInfoBox" hidden></div>
+          </div>
+
           <ul class="cta-bullets">
-            <li>Clear guidance for SIWES, IT, and global tech internships</li>
-            <li>Practical CV, cover letter, and LinkedIn preparation</li>
-            <li>Direct multi-channel onboarding (Email, WhatsApp &amp; Google Sheets)</li>
+            <li>Share your matric number, department &amp; preferred company</li>
+            <li>Upload your SIWES / introduction letter &amp; a copy of your CV</li>
+            <li>Join the WhatsApp group right after submitting for next steps</li>
           </ul>
         </div>
 
         <form class="intake-form" id="intakeForm" novalidate>
-          <h3>Request Career Guidance</h3>
-          <div class="form-group">
-            <label for="fullName">Full Name</label>
-            <input type="text" id="fullName" name="fullName" placeholder="e.g., Adeola Johnson" required />
+          <div class="form-header-row">
+            <div>
+              <h3>Internship Registration Form</h3>
+              <p class="form-subtitle">Takes about 2 minutes on your phone.</p>
+            </div>
+            <span class="form-fee-pill" id="formFeePill">Fee: ₦50,000</span>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="fullName" name="fullName" placeholder="e.g., Adeola Johnson" autocomplete="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="matricNumber">Matric Number <span class="req">*</span></label>
+              <input type="text" id="matricNumber" name="matricNumber" placeholder="e.g., CSC/2021/042" required />
+            </div>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="department">Department <span class="req">*</span></label>
+              <input type="text" id="department" name="department" placeholder="e.g., Computer Science" required />
+            </div>
+
+            <div class="form-group">
+              <label for="institutionLevel">School &amp; Level</label>
+              <input type="text" id="institutionLevel" name="institutionLevel" placeholder="e.g., UNILAG, 300 Level" />
+            </div>
+          </div>
+
+          <div class="form-row-two">
+            <div class="form-group">
+              <label for="email">Email Address <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="whatsapp">WhatsApp / Phone Number <span class="req">*</span></label>
+              <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g., 0801 234 5678" autocomplete="tel" required />
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="you@example.com" required />
-          </div>
-
-          <div class="form-group">
-            <label for="whatsapp">WhatsApp / Phone Number (Optional)</label>
-            <input type="tel" id="whatsapp" name="whatsapp" placeholder="e.g., +234 801 234 5678" />
-          </div>
-
-          <div class="form-group">
-            <label for="track">What are you preparing for?</label>
+            <label for="track">What are you registering for?</label>
             <select id="track" name="track" required>
               <option value="SIWES / Industrial Training (IT)">SIWES / Industrial Training (IT)</option>
               <option value="Tech / Corporate Internship">Tech / Corporate Internship</option>
@@ -648,18 +710,95 @@
           </div>
 
           <div class="form-group">
-            <label for="targetCompanies">Target Companies or Role (Optional)</label>
+            <label for="targetCompanies">Company You'd Love to Intern At <span class="req">*</span></label>
             <input
               type="text"
               id="targetCompanies"
               name="targetCompanies"
-              placeholder="e.g., Google, KPMG, Deloitte, Moniepoint — Software / Analyst"
+              placeholder="e.g., Google, KPMG, Deloitte, Moniepoint, or any preferred firm"
+              required
             />
           </div>
 
+          <div class="form-group">
+            <label for="additionalDetails">Preferred Role, Location or Other Details</label>
+            <textarea
+              id="additionalDetails"
+              name="additionalDetails"
+              rows="2"
+              placeholder="e.g., Data Analyst intern in Lagos, starting June 2027 (optional)"
+            ></textarea>
+          </div>
+
+          <div class="upload-grid">
+            <div class="form-group">
+              <label for="siwesLetter">SIWES / Letter Document <span class="req">*</span></label>
+              <label class="file-drop" for="siwesLetter" id="siwesLetterDrop">
+                <input
+                  type="file"
+                  id="siwesLetter"
+                  name="siwesLetter"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                  required
+                />
+                <span class="file-drop-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="12" y2="12"></line>
+                    <line x1="15" y1="15" x2="12" y2="12"></line>
+                  </svg>
+                </span>
+                <span class="file-drop-text">
+                  <strong>Tap to upload SIWES letter</strong>
+                  <small>PDF, Word, or image &bull; max 1.5 MB</small>
+                </span>
+              </label>
+              <div class="file-preview" id="siwesLetterPreview" hidden></div>
+            </div>
+
+            <div class="form-group">
+              <label for="cvFile">Copy of Your CV <span class="req">*</span></label>
+              <label class="file-drop" for="cvFile" id="cvFileDrop">
+                <input
+                  type="file"
+                  id="cvFile"
+                  name="cvFile"
+                  accept=".pdf,.doc,.docx"
+                  required
+                />
+                <span class="file-drop-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <line x1="19" y1="8" x2="19" y2="14"></line>
+                    <line x1="16" y1="11" x2="22" y2="11"></line>
+                  </svg>
+                </span>
+                <span class="file-drop-text">
+                  <strong>Tap to upload your CV</strong>
+                  <small>PDF or Word &bull; max 1.5 MB</small>
+                </span>
+              </label>
+              <div class="file-preview" id="cvFilePreview" hidden></div>
+            </div>
+          </div>
+
+          <label class="fee-confirm-row" for="feeAcknowledged">
+            <input type="checkbox" id="feeAcknowledged" name="feeAcknowledged" required />
+            <span>
+              I understand that the SIWES / Internship placement program fee is <strong id="feeAckAmount">₦50,000</strong> and I'm ready to continue in the WhatsApp group after submitting.
+            </span>
+          </label>
+
           <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-            Start My Career Journey
+            Submit Details &amp; Continue to WhatsApp Group
           </button>
+
+          <p class="form-privacy-note">
+            Your details and documents are used strictly for your internship placement application.
+          </p>
 
           <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
         </form>
@@ -680,7 +819,7 @@
   <!-- Mobile Sticky Quick Bar -->
   <div class="mobile-quick-bar" aria-label="Quick actions">
     <a href="#checklist" class="quick-btn quick-outline">Free Checklist</a>
-    <a href="#get-started" class="quick-btn quick-primary">Start Now</a>
+    <a href="#get-started" class="quick-btn quick-primary">Register (₦50k)</a>
   </div>
 
   <!-- Footer -->

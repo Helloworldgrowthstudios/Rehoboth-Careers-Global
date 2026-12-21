@@ -260,21 +260,198 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Multi-Channel Intake Form (Server API -> Google Sheets/Form + Email + WhatsApp fallback)
+  // 7. SIWES / Internship Registration Form (File uploads + ₦50,000 Fee + WhatsApp Group + Multi-Channel API)
   const intakeForm = document.getElementById('intakeForm');
   const formFeedback = document.getElementById('formFeedback');
   const submitBtn = document.getElementById('submitBtn');
   const config = window.RCG_CONFIG || {};
+  const feeLabel = String(config.programFeeLabel || '₦50,000').trim();
+  const MAX_FILE_BYTES = 1.5 * 1024 * 1024; // 1.5 MB per file (safe for serverless upload limit)
+
+  // Keep fee labels synced with config.js
+  ['programFeeDisplay', 'feeAckAmount'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = feeLabel;
+  });
+  const formFeePill = document.getElementById('formFeePill');
+  if (formFeePill) formFeePill.textContent = `Fee: ${feeLabel}`;
+
+  // Show payment details automatically once configured in config.js
+  const paymentInfoBox = document.getElementById('paymentInfoBox');
+  if (paymentInfoBox) {
+    const hasBank =
+      Boolean(config.paymentBankName && config.paymentAccountNumber) ||
+      Boolean(config.paymentLinkUrl);
+
+    if (hasBank) {
+      paymentInfoBox.hidden = false;
+      if (config.paymentBankName && config.paymentAccountNumber) {
+        const bankLine = document.createElement('div');
+        bankLine.textContent = `Bank: ${config.paymentBankName}`;
+        const accNumLine = document.createElement('div');
+        const strongNum = document.createElement('strong');
+        strongNum.textContent = config.paymentAccountNumber;
+        accNumLine.append('Account Number: ', strongNum);
+        paymentInfoBox.appendChild(bankLine);
+        paymentInfoBox.appendChild(accNumLine);
+        if (config.paymentAccountName) {
+          const accNameLine = document.createElement('div');
+          accNameLine.textContent = `Account Name: ${config.paymentAccountName}`;
+          paymentInfoBox.appendChild(accNameLine);
+        }
+      }
+      if (config.paymentLinkUrl) {
+        const payLink = document.createElement('a');
+        payLink.href = config.paymentLinkUrl;
+        payLink.target = '_blank';
+        payLink.rel = 'noopener noreferrer';
+        payLink.className = 'fee-pay-btn';
+        payLink.textContent = `Pay ${feeLabel} Online`;
+        paymentInfoBox.appendChild(payLink);
+      }
+    } else {
+      paymentInfoBox.hidden = false;
+      const pendingNote = document.createElement('div');
+      pendingNote.textContent = `Payment instructions for ${feeLabel} will be shared in the WhatsApp group after you submit your details.`;
+      paymentInfoBox.appendChild(pendingNote);
+    }
+  }
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+
+  function readFileAsBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        const commaIdx = result.indexOf(',');
+        const base64 = commaIdx >= 0 ? result.slice(commaIdx + 1) : result;
+        resolve({
+          name: file.name,
+          type: file.type || 'application/octet-stream',
+          size: file.size,
+          contentBase64: base64
+        });
+      };
+      reader.onerror = () => reject(new Error(`Could not read ${file.name}`));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function setupFilePicker(inputId, dropId, previewId, allowedExts, labelText) {
+    const input = document.getElementById(inputId);
+    const drop = document.getElementById(dropId);
+    const preview = document.getElementById(previewId);
+    if (!input || !drop || !preview) return { clear: () => {} };
+
+    function renderPreview() {
+      const file = input.files && input.files[0];
+      preview.innerHTML = '';
+
+      if (!file) {
+        preview.hidden = true;
+        drop.classList.remove('has-file');
+        return;
+      }
+
+      const ext = file.name.includes('.')
+        ? `.${file.name.split('.').pop().toLowerCase()}`
+        : '';
+
+      if (!allowedExts.includes(ext)) {
+        input.value = '';
+        preview.hidden = true;
+        drop.classList.remove('has-file');
+        if (formFeedback) {
+          formFeedback.hidden = false;
+          formFeedback.className = 'form-feedback error';
+          formFeedback.textContent = `${labelText}: please upload a ${allowedExts.join(', ').toUpperCase()} file.`;
+        }
+        return;
+      }
+
+      if (file.size > MAX_FILE_BYTES) {
+        input.value = '';
+        preview.hidden = true;
+        drop.classList.remove('has-file');
+        if (formFeedback) {
+          formFeedback.hidden = false;
+          formFeedback.className = 'form-feedback error';
+          formFeedback.textContent = `${labelText} is too large (${formatBytes(file.size)}). Please keep each file under 1.5 MB.`;
+        }
+        return;
+      }
+
+      drop.classList.add('has-file');
+      preview.hidden = false;
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'file-preview-name';
+      nameSpan.textContent = `${file.name} (${formatBytes(file.size)})`;
+
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'file-remove-btn';
+      removeBtn.textContent = 'Remove';
+      removeBtn.addEventListener('click', () => {
+        input.value = '';
+        renderPreview();
+      });
+
+      preview.appendChild(nameSpan);
+      preview.appendChild(removeBtn);
+    }
+
+    input.addEventListener('change', () => {
+      if (formFeedback && formFeedback.classList.contains('error')) {
+        formFeedback.hidden = true;
+      }
+      renderPreview();
+    });
+
+    return {
+      clear: () => {
+        input.value = '';
+        renderPreview();
+      }
+    };
+  }
+
+  const siwesPicker = setupFilePicker(
+    'siwesLetter',
+    'siwesLetterDrop',
+    'siwesLetterPreview',
+    ['.pdf', '.doc', '.docx', '.jpg', '.jpeg', '.png'],
+    'SIWES / Letter document'
+  );
+  const cvPicker = setupFilePicker(
+    'cvFile',
+    'cvFileDrop',
+    'cvFilePreview',
+    ['.pdf', '.doc', '.docx'],
+    'CV document'
+  );
 
   function buildWhatsAppUrl(payload) {
     const cleanNum = String(config.whatsappNumber || '').replace(/\D/g, '');
     if (!cleanNum) return '';
     const msg = [
-      `Hello Rehoboth Careers Global!`,
+      'Hello Rehoboth Careers Global! I just registered for SIWES / Internship Placement.',
       `Name: ${payload.fullName}`,
+      `Matric No.: ${payload.matricNumber}`,
+      `Department: ${payload.department}`,
+      payload.institutionLevel ? `School & Level: ${payload.institutionLevel}` : '',
       `Email: ${payload.email}`,
-      `Track: ${payload.track}`,
-      payload.targetCompanies ? `Target Companies/Role: ${payload.targetCompanies}` : ''
+      `Phone/WhatsApp: ${payload.whatsapp}`,
+      `Program: ${payload.track}`,
+      `Preferred Company: ${payload.targetCompanies}`,
+      payload.additionalDetails ? `Details: ${payload.additionalDetails}` : '',
+      `Fee Acknowledged: ${feeLabel}`,
+      `Documents Ready: ${payload.siwesLetterName || 'SIWES letter'}, ${payload.cvFileName || 'CV'}`
     ]
       .filter(Boolean)
       .join('\n');
@@ -284,50 +461,108 @@ document.addEventListener('DOMContentLoaded', () => {
   function buildMailtoUrl(payload) {
     const to = String(config.contactEmail || '').trim();
     if (!to) return '';
-    const subject = `Career Guidance Request: ${payload.fullName} (${payload.track})`;
+    const subject = `SIWES Registration: ${payload.fullName} (${payload.matricNumber})`;
     const body = [
-      `Name: ${payload.fullName}`,
+      `Full Name: ${payload.fullName}`,
+      `Matric Number: ${payload.matricNumber}`,
+      `Department: ${payload.department}`,
+      `School & Level: ${payload.institutionLevel || 'Not provided'}`,
       `Email: ${payload.email}`,
-      `WhatsApp/Phone: ${payload.whatsapp || 'Not provided'}`,
-      `Track: ${payload.track}`,
-      `Target Companies/Role: ${payload.targetCompanies || 'Not specified'}`
+      `WhatsApp/Phone: ${payload.whatsapp}`,
+      `Program: ${payload.track}`,
+      `Preferred Company: ${payload.targetCompanies}`,
+      `Additional Details: ${payload.additionalDetails || 'None'}`,
+      `Program Fee Acknowledged: ${feeLabel}`,
+      `Attached Files (attach manually if sending via email app): ${payload.siwesLetterName}, ${payload.cvFileName}`
     ].join('\n');
     return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
+
+  function showFormError(message) {
+    formFeedback.hidden = false;
+    formFeedback.className = 'form-feedback error';
+    formFeedback.textContent = message;
   }
 
   if (intakeForm && formFeedback) {
     intakeForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
+      const siwesInput = document.getElementById('siwesLetter');
+      const cvInput = document.getElementById('cvFile');
+      const feeCheckbox = document.getElementById('feeAcknowledged');
+
+      const siwesFile = siwesInput && siwesInput.files ? siwesInput.files[0] : null;
+      const cvFileObj = cvInput && cvInput.files ? cvInput.files[0] : null;
+
       const payload = {
         fullName: intakeForm.fullName.value.trim(),
+        matricNumber: intakeForm.matricNumber.value.trim(),
+        department: intakeForm.department.value.trim(),
+        institutionLevel: intakeForm.institutionLevel ? intakeForm.institutionLevel.value.trim() : '',
         email: intakeForm.email.value.trim(),
         whatsapp: intakeForm.whatsapp ? intakeForm.whatsapp.value.trim() : '',
         track: intakeForm.track.value,
-        targetCompanies: intakeForm.targetCompanies.value.trim()
+        targetCompanies: intakeForm.targetCompanies.value.trim(),
+        additionalDetails: intakeForm.additionalDetails ? intakeForm.additionalDetails.value.trim() : '',
+        feeLabel,
+        feeAcknowledged: Boolean(feeCheckbox && feeCheckbox.checked),
+        siwesLetterName: siwesFile ? siwesFile.name : '',
+        cvFileName: cvFileObj ? cvFileObj.name : ''
       };
 
       formFeedback.hidden = false;
       formFeedback.className = 'form-feedback';
       formFeedback.textContent = '';
 
-      if (!payload.fullName || !payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
-        formFeedback.classList.add('error');
-        formFeedback.textContent = 'Please enter your full name and a valid email address.';
-        return;
+      if (!payload.fullName) {
+        return showFormError('Please enter your full name.');
+      }
+      if (!payload.matricNumber) {
+        return showFormError('Please enter your matric number.');
+      }
+      if (!payload.department) {
+        return showFormError('Please enter your department or course of study.');
+      }
+      if (!payload.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+        return showFormError('Please enter a valid email address.');
+      }
+      if (!payload.whatsapp || payload.whatsapp.replace(/\D/g, '').length < 7) {
+        return showFormError('Please enter a valid WhatsApp or phone number.');
+      }
+      if (!payload.targetCompanies) {
+        return showFormError('Please tell us the company you would love to intern at.');
+      }
+      if (!siwesFile) {
+        return showFormError('Please upload your SIWES / introduction letter document.');
+      }
+      if (!cvFileObj) {
+        return showFormError('Please upload a copy of your CV.');
+      }
+      if (!payload.feeAcknowledged) {
+        return showFormError(`Please tick the box to confirm you understand the ${feeLabel} program fee.`);
       }
 
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting...';
+        submitBtn.textContent = 'Submitting registration...';
       }
 
       let apiResult = null;
       try {
+        const [encodedSiwes, encodedCv] = await Promise.all([
+          readFileAsBase64(siwesFile),
+          readFileAsBase64(cvFileObj)
+        ]);
+
         const response = await fetch('/api/submit-inquiry', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            ...payload,
+            siwesLetter: encodedSiwes,
+            cvFile: encodedCv
+          })
         });
         if (response.ok) {
           apiResult = await response.json();
@@ -337,69 +572,109 @@ document.addEventListener('DOMContentLoaded', () => {
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Start My Career Journey';
+          submitBtn.textContent = 'Submit Details & Continue to WhatsApp Group';
         }
       }
 
       formFeedback.classList.add('success');
 
       const channels = (apiResult && apiResult.channels) || {};
-      const sentTargets = [];
-      if (channels.googleSheets === 'sent' || channels.googleForm === 'sent') {
-        sentTargets.push('Google Sheet');
-      }
-      if (channels.email === 'sent') {
-        sentTargets.push('Email');
+      const refId = apiResult && apiResult.registrationId ? ` (Ref #${apiResult.registrationId})` : '';
+      const savedToDb = channels.neon === 'sent';
+      const sentEmail = channels.email === 'sent';
+      const dbFailed = channels.neon === 'failed';
+
+      if (dbFailed) {
+        formFeedback.classList.remove('success');
+        formFeedback.classList.add('error');
+        formFeedback.textContent =
+          'We could not save your registration right now. Please try again in a moment or send your details on WhatsApp.';
+        return;
       }
 
       const summaryP = document.createElement('p');
-      if (sentTargets.length > 0) {
-        summaryP.textContent = `Thank you, ${payload.fullName}! Your "${payload.track}" request was delivered via ${sentTargets.join(' & ')}.`;
+      const strongIntro = document.createElement('strong');
+      strongIntro.textContent = `Registration received for ${payload.fullName}${refId}! `;
+      summaryP.appendChild(strongIntro);
+
+      if (savedToDb && sentEmail) {
+        summaryP.append('Your details and documents have been saved securely and emailed to our team.');
+      } else if (savedToDb) {
+        summaryP.append('Your details and documents have been saved securely for our team.');
+      } else if (sentEmail) {
+        summaryP.append('Your details and documents were emailed to our team.');
       } else {
-        summaryP.textContent = `Thank you, ${payload.fullName}! Your "${payload.track}" details are validated and ready. Complete your direct follow-up below or use the FREE Checklist above.`;
+        summaryP.append(
+          'Your details and documents are checked and ready. Complete the WhatsApp group step below to finish onboarding.'
+        );
       }
       formFeedback.appendChild(summaryP);
 
+      const summaryList = document.createElement('ul');
+      summaryList.className = 'feedback-summary-list';
+      [
+        `Matric No.: ${payload.matricNumber} | Dept: ${payload.department}`,
+        `Preferred Company: ${payload.targetCompanies}`,
+        `Documents: ${payload.siwesLetterName} & ${payload.cvFileName}`,
+        `Program Fee: ${feeLabel} (acknowledged)`
+      ].forEach((line) => {
+        const li = document.createElement('li');
+        li.textContent = line;
+        summaryList.appendChild(li);
+      });
+      formFeedback.appendChild(summaryList);
+
+      const waGroupUrl = String(config.whatsappGroupUrl || '').trim();
       const waUrl = buildWhatsAppUrl(payload);
       const mailUrl = buildMailtoUrl(payload);
-      const gFormUrl = String(config.googleFormUrl || '').trim();
 
-      if (waUrl || mailUrl || gFormUrl) {
-        const actionsDiv = document.createElement('div');
-        actionsDiv.className = 'feedback-actions';
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'feedback-actions';
 
-        if (waUrl) {
-          const waLink = document.createElement('a');
-          waLink.href = waUrl;
-          waLink.target = '_blank';
-          waLink.rel = 'noopener noreferrer';
-          waLink.className = 'feedback-chip';
-          waLink.textContent = 'Continue on WhatsApp';
-          actionsDiv.appendChild(waLink);
-        }
+      if (waGroupUrl) {
+        const groupLink = document.createElement('a');
+        groupLink.href = waGroupUrl;
+        groupLink.target = '_blank';
+        groupLink.rel = 'noopener noreferrer';
+        groupLink.className = 'feedback-chip whatsapp-group';
+        groupLink.textContent = 'Join the WhatsApp Group →';
+        actionsDiv.appendChild(groupLink);
+      }
 
-        if (mailUrl) {
-          const mailLink = document.createElement('a');
-          mailLink.href = mailUrl;
-          mailLink.className = 'feedback-chip secondary';
-          mailLink.textContent = 'Send via Email App';
-          actionsDiv.appendChild(mailLink);
-        }
+      if (waUrl) {
+        const waLink = document.createElement('a');
+        waLink.href = waUrl;
+        waLink.target = '_blank';
+        waLink.rel = 'noopener noreferrer';
+        waLink.className = 'feedback-chip';
+        waLink.textContent = 'Send Details on WhatsApp';
+        actionsDiv.appendChild(waLink);
+      }
 
-        if (gFormUrl) {
-          const gfLink = document.createElement('a');
-          gfLink.href = gFormUrl;
-          gfLink.target = '_blank';
-          gfLink.rel = 'noopener noreferrer';
-          gfLink.className = 'feedback-chip secondary';
-          gfLink.textContent = 'Open Google Form';
-          actionsDiv.appendChild(gfLink);
-        }
+      if (mailUrl) {
+        const mailLink = document.createElement('a');
+        mailLink.href = mailUrl;
+        mailLink.className = 'feedback-chip secondary';
+        mailLink.textContent = 'Send via Email App';
+        actionsDiv.appendChild(mailLink);
+      }
 
+      if (actionsDiv.children.length > 0) {
         formFeedback.appendChild(actionsDiv);
       }
 
+      if (!waGroupUrl) {
+        const groupNote = document.createElement('p');
+        groupNote.style.marginTop = '8px';
+        groupNote.style.fontSize = '0.82rem';
+        groupNote.textContent =
+          'Next step: Once the WhatsApp group invite link is added, the green "Join the WhatsApp Group" button will appear right here automatically.';
+        formFeedback.appendChild(groupNote);
+      }
+
       intakeForm.reset();
+      siwesPicker.clear();
+      cvPicker.clear();
     });
   }
 
