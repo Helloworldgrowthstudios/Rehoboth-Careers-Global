@@ -1266,6 +1266,131 @@ p {
   display: none;
 }
 
+/* Application Process Overview */
+.process-overview {
+  margin-bottom: 36px;
+}
+
+.process-header {
+  max-width: 680px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.process-header h2 {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  color: var(--navy-900);
+  margin-bottom: 10px;
+}
+
+.process-steps-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.process-step-card {
+  background: var(--bg-soft);
+  border: 1px solid var(--slate-200);
+  border-radius: var(--radius-md);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.process-step-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-500);
+  box-shadow: var(--shadow-sm);
+}
+
+.process-step-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: var(--gold-400);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.86rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.process-step-card h3 {
+  font-size: 0.96rem;
+  color: var(--navy-900);
+}
+
+.process-step-card p {
+  font-size: 0.83rem;
+  color: var(--slate-600);
+  line-height: 1.45;
+}
+
+.form-process-note {
+  margin: -4px 0 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border: 1px solid var(--slate-200);
+  font-size: 0.8rem;
+  color: var(--slate-700);
+  line-height: 1.45;
+}
+
+.form-process-note strong {
+  color: var(--navy-900);
+}
+
+.feedback-steps {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  display: grid;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #14532d;
+}
+
+.feedback-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.feedback-step-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feedback-step-badge.done {
+  background: #16a34a;
+  color: #ffffff;
+  border-color: #16a34a;
+}
+
 /* CTA / Intake Section */
 .cta-section {
   background: var(--white);
@@ -1488,6 +1613,7 @@ p {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-height: 66px;
   padding: 12px;
   border: 1.5px dashed var(--slate-300);
   border-radius: var(--radius-sm);
@@ -1732,6 +1858,10 @@ p {
     grid-template-columns: 1fr;
   }
 
+  .process-steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .cta-copy {
     position: static;
   }
@@ -1799,6 +1929,28 @@ p {
   .upload-grid {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .process-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .process-step-card {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 2px;
+    padding: 14px;
+  }
+
+  .process-step-num {
+    grid-row: 1 / span 2;
+    margin-bottom: 0;
   }
 
   .four-col {

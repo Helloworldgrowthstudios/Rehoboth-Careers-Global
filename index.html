@@ -619,7 +619,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-answer" hidden>
-              <p>Your details and uploaded documents are saved securely for our team, and you'll get an instant next-step link to join our <strong>WhatsApp group</strong> for updates, payment confirmation, and placement guidance.</p>
+              <p>After you submit your form, here is your exact process: (1) your application and documents are saved securely, (2) you make the <strong>₦50,000</strong> payment, (3) you join our <strong>WhatsApp group</strong>, (4) you are connected with a <strong>personal advisor</strong> to guide you one-on-one, and (5) your profile is reviewed and considered for suitable placements.</p>
             </div>
           </div>
         </div>
@@ -628,12 +628,52 @@
 
     <!-- Get Started / SIWES Registration Section -->
     <section class="section cta-section" id="get-started">
+      <div class="container">
+        <div class="process-overview" aria-label="Application process and next steps">
+          <div class="process-header">
+            <span class="section-tag">How It Works</span>
+            <h2>What Happens When You Apply</h2>
+            <p class="section-subtitle">
+              No guesswork — here is every step from filling out your form to getting personal guidance and placement consideration.
+            </p>
+          </div>
+
+          <ol class="process-steps-grid">
+            <li class="process-step-card">
+              <span class="process-step-num">1</span>
+              <h3>Apply Online</h3>
+              <p>Enter your details, preferred company, and upload your SIWES letter and CV below.</p>
+            </li>
+            <li class="process-step-card">
+              <span class="process-step-num">2</span>
+              <h3>Make Payment</h3>
+              <p>Complete the <strong>₦50,000</strong> program fee so your registration and slot can be confirmed.</p>
+            </li>
+            <li class="process-step-card">
+              <span class="process-step-num">3</span>
+              <h3>Join WhatsApp Group</h3>
+              <p>Enter our applicant WhatsApp group for onboarding, updates, and key announcements.</p>
+            </li>
+            <li class="process-step-card">
+              <span class="process-step-num">4</span>
+              <h3>Get a Personal Advisor</h3>
+              <p>You won't do this alone — someone will be assigned to guide and walk with you one-on-one.</p>
+            </li>
+            <li class="process-step-card">
+              <span class="process-step-num">5</span>
+              <h3>Review &amp; Consideration</h3>
+              <p>Your profile, documents, and target company are reviewed for suitable placement consideration.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+
       <div class="container cta-box">
         <div class="cta-copy">
           <span class="eyebrow-pill dark">SIWES / Internship Registration</span>
-          <h2>Submit Your Details &amp; Join the WhatsApp Group</h2>
+          <h2>Submit Your Details &amp; Begin the Process</h2>
           <p>
-            Ready to start your internship journey? Complete your registration below with your academic details, preferred company, SIWES letter, and CV — then join our WhatsApp group for onboarding and placement updates.
+            Complete your registration with your academic details, preferred company, SIWES letter, and CV. Right after submitting, you'll see your payment and WhatsApp group next steps — followed by personal advisor support.
           </p>
 
           <div class="fee-callout" aria-label="Program fee information">
@@ -642,15 +682,15 @@
               <strong class="fee-amount" id="programFeeDisplay">₦50,000</strong>
             </div>
             <p class="fee-desc">
-              Covers SIWES / IT placement support, CV &amp; SIWES document review, application guidance, and access to our WhatsApp placement group.
+              Covers onboarding into the WhatsApp group, personal advisor guidance, CV &amp; SIWES document review, and placement consideration.
             </p>
             <div class="fee-payment-details" id="paymentInfoBox" hidden></div>
           </div>
 
           <ul class="cta-bullets">
-            <li>Share your matric number, department &amp; preferred company</li>
-            <li>Upload your SIWES / introduction letter &amp; a copy of your CV</li>
-            <li>Join the WhatsApp group right after submitting for next steps</li>
+            <li>Step 1–2: Submit your form, documents &amp; complete the ₦50,000 payment</li>
+            <li>Step 3: Join the WhatsApp group for updates and confirmation</li>
+            <li>Step 4–5: Get paired with a personal advisor &amp; considered for placements</li>
           </ul>
         </div>
 
@@ -752,7 +792,7 @@
                 </span>
                 <span class="file-drop-text">
                   <strong>Tap to upload SIWES letter</strong>
-                  <small>PDF, Word, or image &bull; max 1.5 MB</small>
+                  <small>PDF, DOC, JPG &bull; max 1.5 MB</small>
                 </span>
               </label>
               <div class="file-preview" id="siwesLetterPreview" hidden></div>
@@ -778,7 +818,7 @@
                 </span>
                 <span class="file-drop-text">
                   <strong>Tap to upload your CV</strong>
-                  <small>PDF or Word &bull; max 1.5 MB</small>
+                  <small>PDF or DOC &bull; max 1.5 MB</small>
                 </span>
               </label>
               <div class="file-preview" id="cvFilePreview" hidden></div>
@@ -788,12 +828,16 @@
           <label class="fee-confirm-row" for="feeAcknowledged">
             <input type="checkbox" id="feeAcknowledged" name="feeAcknowledged" required />
             <span>
-              I understand that the SIWES / Internship placement program fee is <strong id="feeAckAmount">₦50,000</strong> and I'm ready to continue in the WhatsApp group after submitting.
+              I understand the program fee is <strong id="feeAckAmount">₦50,000</strong> and that after applying I will complete payment, join the WhatsApp group, and be connected with a personal advisor for review and placement consideration.
             </span>
           </label>
 
+          <div class="form-process-note" aria-label="Next steps summary">
+            <strong>After you tap submit:</strong> Payment instructions (<span id="formNoteFee">₦50,000</span>) &rarr; Join WhatsApp group &rarr; Personal advisor assigned &rarr; Application reviewed for consideration.
+          </div>
+
           <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
-            Submit Details &amp; Continue to WhatsApp Group
+            Submit Application &amp; See Next Steps
           </button>
 
           <p class="form-privacy-note">

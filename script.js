@@ -269,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const MAX_FILE_BYTES = 1.5 * 1024 * 1024; // 1.5 MB per file (safe for serverless upload limit)
 
   // Keep fee labels synced with config.js
-  ['programFeeDisplay', 'feeAckAmount'].forEach((id) => {
+  ['programFeeDisplay', 'feeAckAmount', 'formNoteFee'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.textContent = feeLabel;
   });
@@ -572,7 +572,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = 'Submit Details & Continue to WhatsApp Group';
+          submitBtn.textContent = 'Submit Application & See Next Steps';
         }
       }
 
@@ -623,6 +623,33 @@ document.addEventListener('DOMContentLoaded', () => {
         summaryList.appendChild(li);
       });
       formFeedback.appendChild(summaryList);
+
+      const nextStepsHeading = document.createElement('p');
+      nextStepsHeading.style.marginTop = '10px';
+      nextStepsHeading.style.fontWeight = '700';
+      nextStepsHeading.textContent = 'Your Progress & What Happens Next:';
+      formFeedback.appendChild(nextStepsHeading);
+
+      const stepsList = document.createElement('ol');
+      stepsList.className = 'feedback-steps';
+      [
+        { badge: '✓', done: true, text: 'Application & documents submitted.' },
+        { badge: '2', done: false, text: `Make your ${feeLabel} payment using the instructions provided.` },
+        { badge: '3', done: false, text: 'Join the WhatsApp group for confirmation and onboarding updates.' },
+        { badge: '4', done: false, text: 'Get paired with a personal advisor to walk with you one-on-one.' },
+        { badge: '5', done: false, text: 'Your profile and documents are reviewed for placement consideration.' }
+      ].forEach((step) => {
+        const li = document.createElement('li');
+        const badge = document.createElement('span');
+        badge.className = step.done ? 'feedback-step-badge done' : 'feedback-step-badge';
+        badge.textContent = step.badge;
+        const text = document.createElement('span');
+        text.textContent = step.text;
+        li.appendChild(badge);
+        li.appendChild(text);
+        stepsList.appendChild(li);
+      });
+      formFeedback.appendChild(stepsList);
 
       const waGroupUrl = String(config.whatsappGroupUrl || '').trim();
       const waUrl = buildWhatsAppUrl(payload);
